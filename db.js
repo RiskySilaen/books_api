@@ -1,20 +1,23 @@
 const { Pool } = require("pg");
+
+// ? .env = menyimpan data konfigurasi agar tidak langsung di tuliskan dalam kode
+// ? Dapat disebut juga variabel "global"
 const dotenv = require("dotenv");
 
-// Aktifkan dotenv untuk memuat variabel lingkungan dari file .env
+// ? Aktifkan dotenv
 dotenv.config();
 
+// ? Koneksi ke postgreSQL
 const pool = new Pool({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  password: process.env.DB_PASSWORD,
-  port: process.env.DB_PORT,
-
+  user: process.env.PGUSER,
+  host: process.env.PGHOST,
+  database: process.env.PGDATABASE,
+  password: process.env.PGPASSWORD,
+  
   ssl: {
     rejectUnauthorized: false,
   },
+  // port: process.env.PGPORT,
 });
 
-
-module.exports = pool ;
+module.exports = pool;
